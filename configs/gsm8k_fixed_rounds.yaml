@@ -1,0 +1,17 @@
+condition: fixed_rounds
+description: Fixed-round GSM8K debate baseline with no early stopping.
+
+benchmark:
+  name: gsm8k
+  split: test
+
+debate:
+  agents:
+    - solver_a
+    - solver_b
+    - verifier
+  max_rounds: 3
+
+logging:
+  event_grain: message
+  feature_grain: round

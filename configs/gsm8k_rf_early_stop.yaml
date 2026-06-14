@@ -1,0 +1,27 @@
+condition: rf_early_stop
+description: Offline replay using Random Forest low-value-continuation stop scores.
+
+benchmark:
+  name: gsm8k
+  split: test
+
+debate:
+  agents:
+    - solver_a
+    - solver_b
+    - verifier
+  max_rounds: 3
+
+features:
+  runtime_only: true
+  include_final_correctness_as_runtime_feature: false
+
+model:
+  type: random_forest
+  n_estimators: 200
+  max_depth: 6
+  class_weight: balanced
+
+replay:
+  threshold: 0.80
+  min_round: 1

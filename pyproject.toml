@@ -1,9 +1,11 @@
 [project]
 name = "multi-agent-control"
 version = "0.1.0"
-description = "Failure-gated inference control experiments for cost-aware multi-agent LLM systems."
+description = "Trace-based early stopping experiments for LLM multi-agent workflows."
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "scikit-learn>=1.4",
+]
 
 [tool.ruff]
 line-length = 100

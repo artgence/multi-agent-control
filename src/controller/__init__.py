@@ -2,6 +2,7 @@
 
 from .actions import ControlAction
 from .policy import ControlDecision, FailureGatedPolicy, PolicyConfig
+from .rf_stop_model import RandomForestStopModel, StopPrediction
 from .signals import FailureSignals
 
 __all__ = [
@@ -10,4 +11,6 @@ __all__ = [
     "FailureGatedPolicy",
     "FailureSignals",
     "PolicyConfig",
+    "RandomForestStopModel",
+    "StopPrediction",
 ]

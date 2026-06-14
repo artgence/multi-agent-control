@@ -1,43 +1,63 @@
-# Failure-Gated Inference Control
+# Trace-Based Early Stopping
 
-This project contains the working code and experiment scaffolding for Paper 2:
+Working project for:
 
-**Failure-Gated Inference Control for Cost-Aware Multi-Agent LLM Systems**
+**Trace-Based Early Stopping for LLM Multi-Agent Workflows**
 
-The goal is to test whether runtime failure signals can reduce wasted LLM inference in multi-agent systems while preserving answer quality.
+The MVP tests whether lightweight structured observability signals from partial GSM8K multi-agent debate traces can predict low-value continuation early enough to save inference cost while preserving answer quality.
+
+## MVP Pipeline
+
+```text
+AutoGen-style GSM8K debate -> trajectory logger -> feature extractor
+-> Random Forest stop score -> offline replay -> cost-quality table
+```
+
+The first implementation intentionally avoids building a full agent framework. It supports an AutoGen-style runner, structured trace records, per-round feature extraction, a Random Forest stop model, and offline replay.
 
 ## Structure
 
 ```text
 src/
-  agents/          Agent-facing types and adapters.
-  controller/      Failure-gated policy logic.
+  agents/          Debate runner adapters.
+  controller/      Stop model and control policy helpers.
   llm_client/      vLLM/OpenAI-compatible client helpers.
-  observability/   Trace events and signal extraction.
-  evaluation/      Cost and quality metric helpers.
+  observability/   Debate traces and feature extraction.
+  evaluation/      Replay and cost-quality metrics.
 scripts/           Local and RunPod entry points.
-configs/           Experiment and serving configuration.
-data/              Local input data or symlinks.
+configs/           MVP experiment configuration.
+data/              GSM8K data or local symlinks.
 results/           Local result outputs.
-notebooks/         Analysis notebooks.
-tests/             Local policy tests.
+tests/             Local pipeline tests.
 ```
 
 ## Local Smoke Test
 
-From this folder:
-
 ```bash
 python3 scripts/run_pilot.py
 python3 -m unittest discover tests
+python3 scripts/run_experiment.py --condition rf_early_stop --config configs/gsm8k_rf_early_stop.yaml --run-name smoke --dry-run
 ```
 
-## Experiment Conditions
+## RF Replay
 
-The initial comparisons are:
+For real traces, use JSONL with one problem per line:
 
-* `baseline`: fixed-budget multi-agent run with no control.
-* `static_budget`: fixed early-stop budget without failure-aware signals.
-* `failure_gated`: runtime continue, redirect, downgrade, or stop decisions.
+```json
+{"problem_id":"gsm8k_001","question":"...","gold_answer":"42","messages":[{"round_index":1,"agent_role":"solver_a","content":"... #### 42"}]}
+```
 
-RunPod should be used for vLLM serving, full experiments, raw traces, and GPU metrics.
+Then run:
+
+```bash
+python3 scripts/train_replay.py --traces data/gsm8k_debate_traces.jsonl --threshold 0.8
+```
+
+## First Milestone
+
+Build one clean pipeline:
+
+```text
+GSM8K traces -> per-round features -> RF low-value-continuation score
+-> offline stopping replay -> cost-quality table
+```
