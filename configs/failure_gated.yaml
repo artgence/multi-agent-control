@@ -1,0 +1,26 @@
+condition: failure_gated
+description: Runtime control using failure-aware observability signals.
+
+budgets:
+  max_steps: 8
+  max_tool_calls: 8
+  timeout_s: 30
+  token_budget: 25000
+
+controller:
+  enabled: true
+  policy: failure_gated
+  actions:
+    - continue
+    - redirect
+    - downgrade
+    - stop
+  thresholds:
+    max_redirects: 2
+    max_downgrades: 1
+    stop_budget_fraction: 0.90
+    downgrade_budget_fraction: 0.65
+    loop_warning_redirect_threshold: 1
+    evidence_gap_redirect_threshold: 1
+    consecutive_tool_error_redirect_threshold: 2
+    low_support_threshold: 0.20

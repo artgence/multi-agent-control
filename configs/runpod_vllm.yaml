@@ -1,0 +1,14 @@
+serving:
+  provider: vllm_openai_compatible
+  base_url_env: RUNPOD_VLLM_BASE_URL
+  api_key_env: RUNPOD_VLLM_API_KEY
+  model_env: RUNPOD_VLLM_MODEL
+  timeout_s: 120
+
+generation:
+  temperature: 0
+  max_tokens: 1024
+
+gpu_metrics:
+  collector: nvidia_smi
+  interval_s: 1

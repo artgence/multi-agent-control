@@ -1,0 +1,10 @@
+[project]
+name = "multi-agent-control"
+version = "0.1.0"
+description = "Failure-gated inference control experiments for cost-aware multi-agent LLM systems."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
